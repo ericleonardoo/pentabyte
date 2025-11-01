@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Loja</title>
+    <link rel="stylesheet" href="./css/style.css">
+     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="images/logo.png" alt="Logo da Mini Loja">
+            </div>
+            <ul class="menu">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#products">Produtos</a></li>
+                <li><a href="#contact">Contato</a></li>
+                <li><a href="cart.html" style="position:relative;display:inline-block"><i class="fi fi-rr-shopping-cart"></i><span id="cart-count" style="position:absolute;top:-6px;right:-8px;background:#ff4d4f;color:#fff;border-radius:50%;padding:2px 6px;font-size:0.75rem">0</span></a></li>
+                <li><a href="logout.php">Sair</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="home">
+            <h2>Início</h2>
+            <p>Bem-vindo à nossa mini loja online! Aqui você encontrará os melhores produtos com os melhores preços.</p>
+        </section>
+        <section id="products">
+            <h2>Produtos</h2>
+            <div class="product-list">
+                <div class="product-item">
+                    <div class="product-image">
+                        <img src="img/rtx4090.jpg" alt="NVIDIA GeForce RTX 4090">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" data-id="gpu-rtx4090" data-name="GeForce RTX 4090 24GB GDDR6X" data-price="11999.90">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="brand">NVIDIA</span>
+                        <h3>GeForce RTX 4090 24GB GDDR6X</h3>
+                        <p>Placa de vídeo topo de linha para gaming em 4K</p>
+                        <div class="price-container">
+                            <span class="price-label">à vista</span>
+                            <span class="price">R$ 11.999,90</span>
+                            <span class="installments">12x de R$ 1.083,25</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="product-image">
+                        <img src="img/rx7900xt.jpg" alt="AMD Radeon RX 7900 XT">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" data-id="gpu-rx7900xt" data-name="Radeon RX 7900 XT 20GB GDDR6" data-price="8999.90">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="brand">AMD</span>
+                        <h3>Radeon RX 7900 XT 20GB GDDR6</h3>
+                        <p>Alto desempenho para jogos em 4K e Ray Tracing</p>
+                        <div class="price-container">
+                            <span class="price-label">à vista</span>
+                            <span class="price">R$ 8.999,90</span>
+                            <span class="installments">12x de R$ 833,25</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="product-image">
+                        <img src="img/rtx4070.jpg" alt="NVIDIA GeForce RTX 4070">
+                        <div class="product-overlay">
+                            <button class="add-to-cart" data-id="gpu-rtx4070" data-name="GeForce RTX 4070 12GB GDDR6X" data-price="4299.90">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="brand">NVIDIA</span>
+                        <h3>GeForce RTX 4070 12GB GDDR6X</h3>
+                        <p>Ótimo custo-benefício para gaming em 1440p</p>
+                        <div class="price-container">
+                            <span class="price-label">à vista</span>
+                            <span class="price">R$ 4.299,90</span>
+                            <span class="installments">12x de R$ 399,99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact">
+            <h2>Contato</h2>
+            <form action="#" method="post">
+                <label for="name">Nome:</label>
+                <input type="text" id="name" name="name" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                
+                <label for="message">Mensagem:</label>
+                <textarea id="message" name="message" required></textarea>
+                
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Mini Loja. Todos os direitos reservados.</p>
+    </footer>
+    <script src="js/app.js"></script>
+</body>
+</html>

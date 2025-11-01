@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Mini Loja</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="form-card">
+            <h1 class="titulo">Finalizar Sua Compra</h1>
+            <p class="desc-titulo">Escolha seu método de pagamento preferido</p>
+            <input type="radio" id="cartao" name="metodo_pagamento" value="cartao" checked>
+            <input type="radio" id="boleto" name="metodo_pagamento" value="boleto">
+            <input type="radio" id="pix" name="metodo_pagamento" value="pix">
+
+            <!-- Resumo do carrinho preenchido pelo JS -->
+            <div id="cart-summary" style="margin:16px 0;padding:14px;background:rgba(0,0,0,0.03);border-radius:8px;border:1px solid rgba(0,0,0,0.04);">
+                <h3 style="margin:0 0 8px 0;color:#002b55">Resumo do pedido</h3>
+                <div id="cart-items" style="max-height:210px;overflow:auto;margin-bottom:8px;color:#222;font-size:0.95rem"></div>
+                <div id="cart-total" style="font-weight:700;color:#0077cc">Total: R$ 0,00</div>
+                <div style="margin-top:8px;color:#666;font-size:0.9em">Os itens acima serão enviados ao servidor quando você finalizar a compra.</div>
+            </div>
+
+            <script>
+            (function(){
+              function formatBR(n){ return 'R$ ' + Number(n).toFixed(2).replace('.', ','); }
+              function escapeHtml(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#039;'); }
+              function render(){
+                var items = JSON.parse(localStorage.getItem('cart')) || [];
+                var container = document.getElementById('cart-items');
+                var totalEl = document.getElementById('cart-total');
+                if (!container) return;
+                if (!items || items.length===0){ container.innerHTML = '<div style="color:#666">Seu carrinho está vazio.</div>'; if (totalEl) totalEl.textContent = 'Total: R$ 0,00'; return; }
+                container.innerHTML = '';
+                var total = 0;
+                items.forEach(function(it, idx){
+                  var qty = it.qty || 1;
+                  var subtotal = Number(it.price||0) * qty; total += subtotal;
+                  var row = document.createElement('div');
+                  row.style.display = 'flex'; row.style.justifyContent = 'space-between'; row.style.padding = '6px 0'; row.style.borderBottom = '1px solid rgba(0,0,0,0.04)';
+                  row.innerHTML = '<div style="flex:1"><div style="font-weight:600;color:#062a4f">'+escapeHtml(it.name)+'</div><div style="color:#666;font-size:0.9rem">'+qty+' x '+formatBR(it.price)+'</div></div>' +
+                                  '<div style="min-width:120px;text-align:right"><div style="font-weight:700">'+formatBR(subtotal)+'</div></div>';
+                  container.appendChild(row);
+                });
+                if (totalEl) totalEl.textContent = 'Total: ' + formatBR(total);
+              }
+              document.addEventListener('DOMContentLoaded', function(){
+                render();
+                var form = document.querySelector('form[action="checkout.php"]');
+                if (form){
+                  form.addEventListener('submit', function(e){
+                    var items = JSON.parse(localStorage.getItem('cart')) || [];
+                    if (!items || items.length===0){ e.preventDefault(); alert('Seu carrinho está vazio. Adicione produtos antes de finalizar a compra.'); return; }
+                    var input = document.getElementById('cartData'); if (input) input.value = JSON.stringify(items);
+                  });
+                }
+              });
+            })();
+            </script>
+
+            <form action="checkout.php" method="POST">
+                <!-- campo enviado ao servidor com o JSON do carrinho -->
+                <input type="hidden" name="cartData" id="cartData" value="">
+
+                <label for="numbercard">Número do Cartão</label>
+                <input type="tel" id="numero_cartao" placeholder="0000 0000 0000 0000" autocomplete="cc-number"
+                    maxlength="19" pattern="[0-9]{4} [0-9]{4} [0-9]{4} [0-9]{4}" inputmode="numeric">
+                <label for="namecard">Nome no Cartão</label>
+                <input type="text" id="namecard" name="namecard" placeholder="Nome Completo" required>
+                <label for="validadecard">Validade</label>
+                <input type="text" id="validadecard" name="validadecard" placeholder="MM/AA" required>
+                <label for="cvvcard">CVV</label>
+                <input type="number" id="cvvcard" name="cvvcard" placeholder="000" required>
+                <label for="parcelas">Parcelas</label>
+                <select id="parcelas" name="parcelas">
+                    <option value="1" selected>1 x de R$:299,90 (sem juros)</option>
+                    <option value="2">2 x de R$:149,95 (sem juros)</option>
+                    <option value="3">3 x de R$:99,96 (sem juros)</option>
+                </select>
+                <input type="checkbox" name="salvar_cartao" id="salvar_cartao">
+                <label for="salvar_cartao">Salvar cartão para compras futuras</label>
+                <button type="submit" class="btn-finalizar">Finalizar Compra</button>
+                <p>🔒 Seus dados estão protegidos com criptografia de ponta!</p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    // 1. Encontra o campo do cartão no seu HTML
+    const cartaoInput = document.getElementById('numero_cartao');
+
+    // 2. Adiciona um "ouvinte de eventos" que dispara a cada tecla digitada
+    cartaoInput.addEventListener('input', function (e) {
+        
+        // Pega o valor atual e remove tudo que NÃO for número
+        let valor = e.target.value.replace(/\D/g, ''); // \D significa "não-dígito"
+
+        // Limita o valor a 16 dígitos
+        valor = valor.substring(0, 16);
+
+        // Adiciona os espaços usando uma Expressão Regular (Regex)
+        // Isso procura por "4 dígitos" e adiciona um espaço depois
+        // (desde que haja mais dígitos pela frente)
+        let valorFormatado = valor.replace(/(\d{4})(?=\d)/g, '$1 ');
+
+        // Devolve o valor formatado para o campo
+        e.target.value = valorFormatado;
+    });
+</script>
+
+</body>
+</html>
+</body>
+
+</html>
